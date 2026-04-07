@@ -1,0 +1,1638 @@
+<!doctype html>
+<html class="dark" lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Platomatic | Reclaim Your Mind</title>
+
+    <!-- Tailwind CDN (design token classes) -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary-container": "#d89eff",
+              secondary: "#e3b5ff",
+              "on-error-container": "#ffdad6",
+              "on-primary-fixed-variant": "#7200a3",
+              "surface-container-low": "#1b1b1b",
+              outline: "#9a8ca0",
+              "surface-dim": "#131313",
+              "inverse-primary": "#9600d4",
+              background: "#131313",
+              "on-background": "#e2e2e2",
+              "on-secondary-fixed": "#2f004c",
+              "surface-variant": "#353535",
+              "on-tertiary-container": "#ffe9d8",
+              surface: "#131313",
+              "secondary-container": "#642a8c",
+              "on-surface-variant": "#d1c1d7",
+              "tertiary-container": "#9c5c00",
+              "surface-container-lowest": "#0e0e0e",
+              "inverse-surface": "#e2e2e2",
+              "on-secondary": "#4b0b74",
+              "on-secondary-fixed-variant": "#642a8c",
+              "outline-variant": "#4e4355",
+              "tertiary-fixed": "#ffdcbd",
+              "surface-container": "#1f1f1f",
+              "on-primary-fixed": "#310049",
+              "inverse-on-surface": "#303030",
+              "on-tertiary": "#492900",
+              "surface-container-highest": "#353535",
+              "on-surface": "#e2e2e2",
+              "secondary-fixed-dim": "#e3b5ff",
+              "on-primary-container": "#fbe7ff",
+              "surface-bright": "#393939",
+              "primary-container": "#a61de7",
+              error: "#ffb4ab",
+              "surface-container-high": "#2a2a2a",
+              "on-tertiary-fixed-variant": "#693c00",
+              tertiary: "#ffb86e",
+              "primary-fixed": "#f6d9ff",
+              "on-tertiary-fixed": "#2c1600",
+              primary: "#e8b3ff",
+              "tertiary-fixed-dim": "#ffb86e",
+              "error-container": "#93000a",
+              "primary-fixed-dim": "#e8b3ff",
+              "secondary-fixed": "#f3daff",
+              "on-primary": "#500074",
+              "surface-tint": "#e8b3ff",
+              "on-error": "#690005",
+            },
+            borderRadius: {
+              DEFAULT: "0.125rem",
+              lg: "0.25rem",
+              xl: "0.5rem",
+              full: "0.75rem",
+            },
+            fontFamily: {
+              headline: ["Inter"],
+              body: ["Inter"],
+              label: ["Inter"],
+            },
+          },
+        },
+      };
+    </script>
+
+    <!-- External Stylesheet -->
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="bg-background text-on-background font-body">
+    <!-- =============================================
+       TOP NAVIGATION
+       ============================================= -->
+    <nav class="nav glass-nav">
+      <div class="nav-inner container">
+        <!-- Logo -->
+        <div class="nav-logo" onclick="navigate('home')">
+          <img
+            src="logo.png"
+            alt="Platomatic Logo"
+            style="
+              width: 2.25rem;
+              height: 2.25rem;
+              border-radius: 50%;
+              object-fit: cover;
+            "
+          />
+          <span class="nav-logo-text">Platomatic</span>
+        </div>
+
+        <!-- Desktop Links -->
+        <ul class="nav-links">
+          <li>
+            <a class="nav-link" data-page="about" onclick="navigate('about')"
+              >About</a
+            >
+          </li>
+          <li>
+            <a
+              class="nav-link"
+              data-page="effects"
+              onclick="navigate('effects')"
+              >Effects</a
+            >
+          </li>
+          <li>
+            <a class="nav-link" data-page="quiz" onclick="navigate('quiz')"
+              >Quiz</a
+            >
+          </li>
+          <li>
+            <a
+              class="nav-link"
+              data-page="solutions"
+              onclick="navigate('solutions')"
+              >Solutions</a
+            >
+          </li>
+          <li>
+            <a
+              class="nav-link"
+              data-page="connect"
+              onclick="navigate('connect')"
+              >Connect</a
+            >
+          </li>
+        </ul>
+
+        <!-- Actions -->
+        <div class="nav-actions">
+          <button class="nav-icon-btn hidden md:block">
+            <span class="material-symbols-outlined">search</span>
+          </button>
+          <button
+            class="nav-hamburger nav-icon-btn"
+            onclick="toggleMobileMenu()"
+          >
+            <span class="material-symbols-outlined">menu</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Menu -->
+      <div id="mobile-menu" class="mobile-menu">
+        <a
+          onclick="
+            navigate('about');
+            closeMobileMenu();
+          "
+          >About</a
+        >
+        <a
+          onclick="
+            navigate('effects');
+            closeMobileMenu();
+          "
+          >Effects</a
+        >
+        <a
+          onclick="
+            navigate('quiz');
+            closeMobileMenu();
+          "
+          >Quiz</a
+        >
+        <a
+          onclick="
+            navigate('solutions');
+            closeMobileMenu();
+          "
+          >Solutions</a
+        >
+        <a
+          onclick="
+            navigate('connect');
+            closeMobileMenu();
+          "
+          >Connect</a
+        >
+      </div>
+    </nav>
+
+    <!-- =============================================
+       PAGE: HOME
+       ============================================= -->
+    <div id="page-home" class="page">
+      <main>
+        <!-- Hero -->
+        <section class="hero">
+          <div class="bg-noise hero-noise"></div>
+          <div class="hero-content container">
+            <div class="awareness-pulse" style="margin-bottom: 2rem">
+              <img
+                src="logo.png"
+                alt="Platomatic Logo"
+                style="
+                  width: 10rem;
+                  height: 10rem;
+                  border-radius: 50%;
+                  object-fit: cover;
+                  box-shadow: 0 0 60px rgba(232, 179, 255, 0.2);
+                "
+              />
+            </div>
+            <h1
+              class="display-xl text-on-background"
+              style="margin-bottom: 1.5rem"
+            >
+              Platomatic
+            </h1>
+            <p class="hero-subtitle">Your brain is being overloaded.</p>
+            <div class="hero-cta-group">
+              <button class="btn btn-primary" onclick="navigate('quiz')">
+                Start the Experience
+              </button>
+              <button class="btn btn-secondary" onclick="navigate('about')">
+                View Science
+              </button>
+            </div>
+          </div>
+
+          <!-- Abstract Visual -->
+          <div class="hero-visual container">
+            <div class="hero-visual-inner">
+              <div class="hero-visual-bg">
+                <span class="material-symbols-outlined">neurology</span>
+              </div>
+              <div class="hero-visual-gradient"></div>
+              <div class="hero-visual-caption">
+                <span
+                  class="label-sm-wide text-primary"
+                  style="display: block; margin-bottom: 0.5rem"
+                  >Case Study 01</span
+                >
+                <h3 class="headline-md text-on-background">
+                  The Algorithmic Echo
+                </h3>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Bento Stats -->
+        <section class="stats-section">
+          <div class="container">
+            <div class="stats-header">
+              <span class="label-sm text-primary-fixed-dim">Diagnostics</span>
+              <h2
+                class="headline-lg text-on-background"
+                style="
+                  margin-top: 1rem;
+                  font-size: clamp(1.75rem, 4vw, 2.25rem);
+                "
+              >
+                The Impact of Constant Streams
+              </h2>
+            </div>
+            <div class="bento-grid">
+              <!-- Large Stat -->
+              <div class="bento-stat" style="grid-column: span 1">
+                <span
+                  class="material-symbols-outlined text-primary"
+                  style="font-size: 2.5rem"
+                  >speed</span
+                >
+                <div>
+                  <div class="bento-stat-number">4.2s</div>
+                  <p class="text-on-surface-variant">
+                    Average attention span in modern digital environments, a 60%
+                    decrease since 2000.
+                  </p>
+                </div>
+              </div>
+              <!-- Accent -->
+              <div class="bento-accent">
+                <span
+                  class="material-symbols-outlined"
+                  style="font-size: 2.5rem; color: var(--color-on-primary)"
+                  >bolt</span
+                >
+                <h4 class="headline-md" style="color: var(--color-on-primary)">
+                  Instant Gratification Loops
+                </h4>
+              </div>
+              <!-- Visual -->
+              <div class="bento-visual">
+                <div class="bento-visual-icon">
+                  <span class="material-symbols-outlined">hub</span>
+                </div>
+                <div style="position: absolute; bottom: 2rem; left: 2rem">
+                  <p style="font-size: 0.875rem; font-weight: 500">
+                    Neural Rewiring
+                  </p>
+                </div>
+              </div>
+              <!-- Text -->
+              <div class="bento-text">
+                <h4 class="headline-md" style="margin-bottom: 1rem">
+                  The Solution is Silence
+                </h4>
+                <p class="text-on-surface-variant">
+                  Platomatic uses clinical audio-visual patterns to reset
+                  dopamine receptors and reclaim cognitive sovereignty from the
+                  stream.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Feature Narrative -->
+        <section class="feature-section">
+          <div class="container">
+            <div class="feature-grid">
+              <div>
+                <span class="label-sm text-outline">Phase 01</span>
+                <h2
+                  style="
+                    font-size: 3rem;
+                    font-weight: 900;
+                    color: var(--color-on-background);
+                    margin-top: 1.5rem;
+                    margin-bottom: 2rem;
+                    line-height: 1.1;
+                  "
+                >
+                  Clinical Clarity.
+                </h2>
+                <p
+                  class="text-on-surface-variant body-lg"
+                  style="margin-bottom: 2.5rem"
+                >
+                  Our interface is designed to disappear. No notifications, no
+                  infinite scroll, no friction. Just a singular focus on your
+                  mental recovery through high-contrast minimalism.
+                </p>
+                <ul class="feature-list">
+                  <li class="feature-list-item">
+                    <span class="material-symbols-outlined text-primary"
+                      >check_circle</span
+                    >
+                    <span style="font-weight: 500"
+                      >Monolithic Design Language</span
+                    >
+                  </li>
+                  <li class="feature-list-item">
+                    <span class="material-symbols-outlined text-primary"
+                      >check_circle</span
+                    >
+                    <span style="font-weight: 500"
+                      >Dopamine Baseline Reset</span
+                    >
+                  </li>
+                  <li class="feature-list-item">
+                    <span class="material-symbols-outlined text-primary"
+                      >check_circle</span
+                    >
+                    <span style="font-weight: 500">Technical Silence</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="feature-visual">
+                <div class="feature-visual-circle">
+                  <div class="feature-visual-inner">
+                    <span class="material-symbols-outlined">public</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CTA -->
+        <section style="padding: 8rem 0; text-align: center">
+          <div class="container">
+            <h2
+              class="display-md text-on-background"
+              style="margin-bottom: 2rem"
+            >
+              Ready to unplug?
+            </h2>
+            <button class="btn btn-cta-lg" onclick="navigate('quiz')">
+              START THE EXPERIENCE
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <!-- Footer -->
+      <footer class="footer">
+        <div class="container footer-inner">
+          <span
+            class="footer-logo"
+            onclick="navigate('home')"
+            style="display: flex; align-items: center; gap: 0.6rem"
+            ><img
+              src="logo.png"
+              alt="Platomatic Logo"
+              style="
+                width: 2rem;
+                height: 2rem;
+                border-radius: 50%;
+                object-fit: cover;
+              "
+            />Platomatic</span
+          >
+          <div class="footer-links">
+            <a class="footer-link">Privacy</a>
+            <a class="footer-link">Terms</a>
+          </div>
+          <span class="footer-copy"
+            >© 2024 Platomatic. All rights reserved.</span
+          >
+        </div>
+      </footer>
+    </div>
+    <!-- /page-home -->
+
+    <!-- =============================================
+       PAGE: ABOUT
+       ============================================= -->
+    <div id="page-about" class="page">
+      <main>
+        <!-- Hero -->
+        <section class="about-hero container">
+          <p class="label-sm text-primary" style="margin-bottom: 1.5rem">
+            Introduction
+          </p>
+          <h1
+            class="display-lg text-on-background"
+            style="margin-bottom: 3rem; max-width: 50rem"
+          >
+            The Digital <span class="gradient-text">Monolith</span> of the Mind.
+          </h1>
+          <div
+            style="
+              display: grid;
+              grid-template-columns: 1fr;
+              gap: 4rem;
+              align-items: start;
+            "
+          >
+            <div style="display: flex; flex-direction: column; gap: 1.5rem">
+              <p class="body-lg text-on-surface-variant" style="opacity: 0.8">
+                Platomatic is an awareness initiative designed to dissect the
+                modern phenomenon often colloquially termed as "Brain Rot." In
+                an era of infinite scrolls and hyper-optimized algorithms, our
+                cognitive hygiene is under constant siege.
+              </p>
+              <p class="body-lg text-on-surface-variant" style="opacity: 0.8">
+                We provide the analytical framework to understand how short-form
+                consumption patterns are reshaping our neural pathways,
+                attention spans, and social interactions.
+              </p>
+            </div>
+            <div class="about-card-glow">
+              <div
+                style="
+                  background: var(--color-surface-container-low);
+                  padding: 2rem;
+                  border-radius: var(--radius-xl);
+                  border: 1px solid rgba(78, 67, 85, 0.15);
+                "
+              >
+                <span
+                  class="material-symbols-outlined text-primary"
+                  style="
+                    font-size: 2.5rem;
+                    margin-bottom: 1.5rem;
+                    display: block;
+                  "
+                  >terminal</span
+                >
+                <h3 class="headline-md" style="margin-bottom: 1rem">
+                  Core Mission
+                </h3>
+                <p
+                  style="
+                    font-size: 0.875rem;
+                    color: var(--color-on-surface-variant);
+                    line-height: 1.6;
+                  "
+                >
+                  To decode the digital signals that disrupt human focus and
+                  restore intentionality to our interaction with technology.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Definition Section -->
+        <section class="about-def-section container">
+          <div class="about-def-inner">
+            <div class="about-def-grid">
+              <div>
+                <div class="about-def-icon">
+                  <span class="material-symbols-outlined text-primary"
+                    >menu_book</span
+                  >
+                </div>
+                <h2 class="headline-md" style="margin-bottom: 1.5rem">
+                  Definition
+                </h2>
+                <p class="text-on-surface-variant body-lg">
+                  "Brain Rot" refers to the cognitive decline and diminished
+                  attention span resulting from the excessive consumption of
+                  low-value, high-frequency digital content. It is the mental
+                  exhaustion caused by semantic saturation.
+                </p>
+              </div>
+              <div>
+                <div class="about-def-icon">
+                  <span class="material-symbols-outlined text-primary"
+                    >bolt</span
+                  >
+                </div>
+                <h2 class="headline-md" style="margin-bottom: 1.5rem">
+                  Causes
+                </h2>
+                <ul class="about-def-list">
+                  <li>
+                    <span class="about-def-slash">/</span
+                    ><span>Infinite vertical scrolling loops</span>
+                  </li>
+                  <li>
+                    <span class="about-def-slash">/</span
+                    ><span>Algorithmic over-stimulation</span>
+                  </li>
+                  <li>
+                    <span class="about-def-slash">/</span
+                    ><span>Fragmented short-form narratives</span>
+                  </li>
+                </ul>
+              </div>
+              <div>
+                <div class="about-def-icon">
+                  <span class="material-symbols-outlined text-primary"
+                    >monitoring</span
+                  >
+                </div>
+                <h2 class="headline-md" style="margin-bottom: 1.5rem">
+                  Symptoms
+                </h2>
+                <ul class="about-def-list">
+                  <li>
+                    <span class="about-def-slash">/</span
+                    ><span>Decreased deep-focus capacity</span>
+                  </li>
+                  <li>
+                    <span class="about-def-slash">/</span
+                    ><span>Compulsive notification checking</span>
+                  </li>
+                  <li>
+                    <span class="about-def-slash">/</span
+                    ><span>Rapidly fluctuating mood states</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+            <div class="about-def-glow"></div>
+          </div>
+        </section>
+
+        <!-- Quote -->
+        <section class="about-quote-section">
+          <span
+            class="material-symbols-outlined text-primary"
+            style="
+              font-size: 3.75rem;
+              opacity: 0.2;
+              display: block;
+              margin-bottom: 2rem;
+            "
+            >format_quote</span
+          >
+          <blockquote
+            style="
+              font-size: clamp(1.75rem, 4vw, 2.25rem);
+              font-weight: 300;
+              line-height: 1.35;
+              font-style: italic;
+              color: rgba(226, 226, 226, 0.9);
+              margin-bottom: 2rem;
+            "
+          >
+            "The mind is not a vessel to be filled with noise, but a fire to be
+            kindled with intention."
+          </blockquote>
+          <cite class="label-sm text-on-surface-variant"
+            >— Platomatic Core Philosophy</cite
+          >
+        </section>
+
+        <!-- CTAs -->
+        <section class="container" style="margin-bottom: 6rem">
+          <div class="about-cta-grid">
+            <div
+              class="card-container"
+              style="
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                padding: 3rem;
+              "
+            >
+              <div>
+                <h3 class="headline-md" style="margin-bottom: 1rem">
+                  Measure your exposure
+                </h3>
+                <p
+                  class="text-on-surface-variant"
+                  style="margin-bottom: 2rem; max-width: 22rem"
+                >
+                  Take our proprietary cognitive hygiene assessment to
+                  understand your digital dependency level.
+                </p>
+              </div>
+              <button
+                class="btn btn-primary-sm"
+                onclick="navigate('quiz')"
+                style="align-self: flex-start"
+              >
+                Start Quiz
+                <span
+                  class="material-symbols-outlined"
+                  style="font-size: 1.1rem"
+                  >arrow_forward</span
+                >
+              </button>
+            </div>
+            <div
+              class="card"
+              style="
+                display: flex;
+                flex-direction: column;
+                justify-content: space-between;
+                padding: 3rem;
+              "
+            >
+              <div>
+                <h3 class="headline-md" style="margin-bottom: 1rem">
+                  Explore Solutions
+                </h3>
+                <p
+                  class="text-on-surface-variant"
+                  style="margin-bottom: 2rem; max-width: 22rem"
+                >
+                  Actionable frameworks to reclaim your focus and rebuild neural
+                  resilience.
+                </p>
+              </div>
+              <button
+                class="btn btn-ghost"
+                onclick="navigate('solutions')"
+                style="align-self: flex-start"
+              >
+                View Solutions
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container footer-inner">
+          <span
+            class="footer-logo"
+            onclick="navigate('home')"
+            style="display: flex; align-items: center; gap: 0.6rem"
+            ><img
+              src="logo.png"
+              alt="Platomatic Logo"
+              style="
+                width: 2rem;
+                height: 2rem;
+                border-radius: 50%;
+                object-fit: cover;
+              "
+            />Platomatic</span
+          >
+          <div class="footer-links">
+            <a class="footer-link">Privacy</a>
+            <a class="footer-link">Terms</a>
+          </div>
+          <span class="footer-copy"
+            >© 2024 Platomatic. All rights reserved.</span
+          >
+        </div>
+      </footer>
+    </div>
+    <!-- /page-about -->
+
+    <!-- =============================================
+       PAGE: EFFECTS
+       ============================================= -->
+    <div id="page-effects" class="page">
+      <main>
+        <section class="effects-hero container">
+          <span
+            class="label-sm-wide text-primary"
+            style="display: block; margin-bottom: 1.5rem"
+            >The Cognitive Advantage</span
+          >
+          <h1 class="display-md text-on-background" style="margin-bottom: 2rem">
+            Enhanced <br />Human Agency.
+          </h1>
+          <p class="text-on-surface-variant body-lg" style="max-width: 35rem">
+            Platomatic architecture redefines the limits of cognitive
+            performance through targeted neural optimization. We focus on the
+            core pillars of the human experience.
+          </p>
+        </section>
+
+        <!-- Effects Grid -->
+        <section class="container" style="margin-bottom: 4rem">
+          <div class="effects-grid">
+            <!-- Focus (large) -->
+            <div class="effects-card effects-card-lg">
+              <div class="effects-card-header">
+                <span
+                  class="material-symbols-outlined text-primary"
+                  style="font-size: 2.5rem"
+                  >target</span
+                >
+                <span class="label-sm text-outline">Module 01</span>
+              </div>
+              <div>
+                <h2 class="headline-lg" style="margin-bottom: 1rem">Focus</h2>
+                <p
+                  class="text-on-surface-variant body-lg"
+                  style="max-width: 28rem"
+                >
+                  Eliminate peripheral noise. Achieve a state of deep immersion
+                  where complex problem-solving becomes an intuitive flow. Our
+                  neural filtering protocols prioritize executive function over
+                  reactive stimulus.
+                </p>
+              </div>
+            </div>
+            <!-- Stat -->
+            <div class="effects-stat-card">
+              <div class="effects-stat-number">+42%</div>
+              <p
+                style="
+                  font-size: 0.875rem;
+                  color: var(--color-on-surface-variant);
+                "
+              >
+                Average increase in sustained concentration during
+                high-complexity tasks.
+              </p>
+            </div>
+            <!-- Memory -->
+            <div class="effects-card effects-card-md">
+              <div class="effects-card-header">
+                <span
+                  class="material-symbols-outlined text-primary"
+                  style="font-size: 2.5rem"
+                  >database</span
+                >
+                <span class="label-sm text-outline">Module 02</span>
+              </div>
+              <div>
+                <h2 class="headline-lg" style="margin-bottom: 1rem">Memory</h2>
+                <p class="text-on-surface-variant body-lg">
+                  Optimized synaptic plasticity for rapid information
+                  acquisition and long-term retention. Access knowledge with
+                  zero-latency recall and enhanced semantic association.
+                </p>
+              </div>
+            </div>
+            <!-- Attention -->
+            <div class="effects-card effects-card-md">
+              <div class="effects-card-header">
+                <span
+                  class="material-symbols-outlined text-primary"
+                  style="font-size: 2.5rem"
+                  >visibility</span
+                >
+                <span class="label-sm text-outline">Module 03</span>
+              </div>
+              <div>
+                <h2 class="headline-lg" style="margin-bottom: 1rem">
+                  Attention
+                </h2>
+                <p class="text-on-surface-variant body-lg">
+                  Hyper-vigilance without the fatigue. Maintain broad
+                  situational awareness while retaining the ability to pivot
+                  between granular details and holistic system views
+                  instantaneously.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Awareness Pulse -->
+        <section class="effects-pulse-section container">
+          <div class="effects-pulse-wrapper">
+            <div class="effects-pulse-glow"></div>
+            <div class="effects-pulse-ring" style="overflow: hidden">
+              <img
+                src="logo.png"
+                alt="Platomatic Logo"
+                style="
+                  width: 100%;
+                  height: 100%;
+                  object-fit: cover;
+                  border-radius: 50%;
+                "
+              />
+            </div>
+          </div>
+          <h3 class="headline-md" style="margin-bottom: 1rem">
+            The Awareness Protocol
+          </h3>
+          <p
+            class="text-on-surface-variant"
+            style="font-size: 0.875rem; max-width: 18rem; line-height: 1.8"
+          >
+            Platomatic systems operate in silence, ensuring your cognitive
+            evolution is seamless and absolute.
+          </p>
+        </section>
+      </main>
+
+      <footer class="footer" style="margin-top: 8rem">
+        <div class="container footer-inner">
+          <span
+            class="footer-logo"
+            onclick="navigate('home')"
+            style="display: flex; align-items: center; gap: 0.6rem"
+            ><img
+              src="logo.png"
+              alt="Platomatic Logo"
+              style="
+                width: 2rem;
+                height: 2rem;
+                border-radius: 50%;
+                object-fit: cover;
+              "
+            />Platomatic</span
+          >
+          <span class="footer-copy"
+            >© 2024 Platomatic. All rights reserved.</span
+          >
+          <div class="footer-links">
+            <a class="footer-link">Privacy</a>
+            <a class="footer-link">Terms</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <!-- /page-effects -->
+
+    <!-- =============================================
+       PAGE: QUIZ
+       ============================================= -->
+    <div id="page-quiz" class="page">
+      <main>
+        <section class="quiz-section">
+          <!-- Progress -->
+          <div class="quiz-progress">
+            <div class="quiz-progress-header">
+              <span id="quiz-label" class="label-sm text-primary"
+                >Question 01 / 5</span
+              >
+              <span
+                id="quiz-pct"
+                class="label-sm text-on-surface-variant"
+                style="opacity: 0.4"
+                >0% Complete</span
+              >
+            </div>
+            <div class="quiz-progress-track">
+              <div id="quiz-bar" class="quiz-progress-fill"></div>
+            </div>
+          </div>
+
+          <!-- Quiz Questions -->
+          <div id="quiz-container" class="quiz-container">
+            <h1 class="quiz-headline">
+              Do You Have <span class="gradient-text">Brain Rot?</span>
+            </h1>
+            <div class="quiz-question-area">
+              <div>
+                <p class="quiz-question-label">Current Assessment</p>
+                <h2 id="quiz-question" class="quiz-question-text"></h2>
+              </div>
+              <div id="quiz-options" class="quiz-options"></div>
+            </div>
+          </div>
+
+          <!-- Results (hidden until quiz complete) -->
+          <div id="quiz-results" class="quiz-results quiz-hidden">
+            <div style="margin-bottom: 2rem">
+              <div class="quiz-results-icon-wrapper" style="overflow: hidden">
+                <img
+                  src="logo.png"
+                  alt="Platomatic Logo"
+                  style="
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                    border-radius: 50%;
+                  "
+                />
+              </div>
+              <h2
+                class="display-md text-on-background"
+                style="margin-bottom: 1rem"
+              >
+                Your Result
+              </h2>
+              <div id="result-score" class="quiz-result-score"></div>
+              <p id="result-label" class="quiz-result-label"></p>
+              <p id="result-desc" class="quiz-result-desc"></p>
+            </div>
+            <div class="quiz-results-btns">
+              <button class="btn btn-primary" onclick="navigate('solutions')">
+                Explore Solutions
+              </button>
+              <button class="btn btn-secondary" onclick="resetQuiz()">
+                Retake Quiz
+              </button>
+            </div>
+          </div>
+
+          <!-- Decorative -->
+          <div class="quiz-decor">
+            <span class="material-symbols-outlined">neurology</span>
+          </div>
+        </section>
+      </main>
+
+      <!-- Science Section -->
+      <section class="quiz-science">
+        <div class="container">
+          <div class="quiz-science-grid">
+            <div style="display: flex; flex-direction: column; gap: 2rem">
+              <div
+                style="
+                  display: inline-block;
+                  padding: 0.25rem 0.75rem;
+                  background: rgba(232, 179, 255, 0.1);
+                  border-radius: 999px;
+                "
+              >
+                <p class="label-sm text-primary">Scientific Perspective</p>
+              </div>
+              <h2
+                style="
+                  font-size: clamp(2rem, 4vw, 2.5rem);
+                  font-weight: 700;
+                  letter-spacing: -0.02em;
+                  color: var(--color-on-surface);
+                  line-height: 1.2;
+                "
+              >
+                "Brain Rot" and the Erosion of Deep Attention.
+              </h2>
+              <p
+                class="text-on-surface-variant body-lg"
+                style="opacity: 0.7; max-width: 28rem"
+              >
+                "Brain Rot" isn't just a meme — it's a descriptive term for the
+                neuroplastic changes occurring under high-frequency, low-reward
+                digital stimuli. This quiz measures your current cognitive
+                fragility.
+              </p>
+              <a
+                class="text-primary"
+                style="
+                  font-weight: 500;
+                  display: flex;
+                  align-items: center;
+                  gap: 0.5rem;
+                  cursor: pointer;
+                "
+              >
+                Read the full whitepaper
+                <span
+                  class="material-symbols-outlined"
+                  style="font-size: 0.875rem"
+                  >north_east</span
+                >
+              </a>
+            </div>
+            <div class="quiz-science-pulse">
+              <div class="quiz-science-ring">
+                <span
+                  class="material-symbols-outlined"
+                  style="font-variation-settings: &quot;FILL&quot; 1"
+                  >memory</span
+                >
+              </div>
+              <div class="quiz-science-float">
+                <p class="label-sm text-primary" style="margin-bottom: 0.5rem">
+                  Neural Static
+                </p>
+                <p
+                  style="
+                    font-size: 0.875rem;
+                    font-weight: 500;
+                    color: var(--color-on-surface);
+                  "
+                >
+                  Dopamine receptors are downregulating in real-time.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="container footer-inner">
+          <span
+            class="footer-logo"
+            onclick="navigate('home')"
+            style="display: flex; align-items: center; gap: 0.6rem"
+            ><img
+              src="logo.png"
+              alt="Platomatic Logo"
+              style="
+                width: 2rem;
+                height: 2rem;
+                border-radius: 50%;
+                object-fit: cover;
+              "
+            />Platomatic</span
+          >
+          <span class="footer-copy"
+            >© 2025 Platomatic. All rights reserved.</span
+          >
+          <div class="footer-links">
+            <a class="footer-link">Privacy</a>
+            <a class="footer-link">Terms</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <!-- /page-quiz -->
+
+    <!-- =============================================
+       PAGE: SOLUTIONS
+       ============================================= -->
+    <div id="page-solutions" class="page">
+      <main>
+        <!-- Hero -->
+        <section class="solutions-hero container">
+          <div class="solutions-hero-grid">
+            <div>
+              <span
+                class="label-sm-wide text-primary"
+                style="display: block; margin-bottom: 1.5rem"
+                >The Digital Monolith — Path to Clarity</span
+              >
+              <h1
+                class="display-md text-on-background"
+                style="margin-bottom: 2rem"
+              >
+                Find Silence in the <br /><span class="gradient-text"
+                  >Digital Noise.</span
+                >
+              </h1>
+              <p
+                class="text-on-surface-variant body-lg"
+                style="max-width: 36rem"
+              >
+                A curated approach to reclaiming your cognitive space. Minimal,
+                intentional, and effective solutions for the modern mind.
+              </p>
+            </div>
+            <div
+              style="
+                display: flex;
+                justify-content: flex-end;
+                align-items: flex-end;
+              "
+            >
+              <div
+                style="
+                  width: 6rem;
+                  height: 6rem;
+                  border-radius: 50%;
+                  background: rgba(166, 29, 231, 0.2);
+                  display: flex;
+                  align-items: center;
+                  justify-content: center;
+                  animation: pulse 3s ease-in-out infinite;
+                "
+              >
+                <span
+                  class="material-symbols-outlined text-primary"
+                  style="
+                    font-size: 3rem;
+                    font-variation-settings: &quot;FILL&quot; 1;
+                  "
+                  >cloud_done</span
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Action 01 -->
+        <section class="solutions-action-alt">
+          <div class="container">
+            <div class="solutions-action-grid">
+              <div class="solutions-action-visual">
+                <div class="solutions-action-visual-bg">
+                  <span class="material-symbols-outlined">smartphone</span>
+                </div>
+                <div class="solutions-action-visual-fade"></div>
+              </div>
+              <div>
+                <span
+                  class="label-sm text-primary"
+                  style="display: block; margin-bottom: 1rem"
+                  >Action 01</span
+                >
+                <h2 class="headline-lg" style="margin-bottom: 1.5rem">
+                  Reduce screen time.
+                </h2>
+                <p
+                  class="text-on-surface-variant body-lg"
+                  style="margin-bottom: 2.5rem"
+                >
+                  Your attention is a finite resource. By implementing hard
+                  limits on non-essential applications, you free up the neural
+                  pathways required for deep creative work.
+                </p>
+                <ul class="solutions-list">
+                  <li class="solutions-list-item">
+                    <span
+                      class="material-symbols-outlined text-primary"
+                      style="margin-top: 0.15rem; flex-shrink: 0"
+                      >timer</span
+                    >
+                    <div class="solutions-list-item-text">
+                      <h4>The 20-20-20 Rule</h4>
+                      <p>
+                        Every 20 minutes, look at something 20 feet away for 20
+                        seconds.
+                      </p>
+                    </div>
+                  </li>
+                  <li class="solutions-list-item">
+                    <span
+                      class="material-symbols-outlined text-primary"
+                      style="margin-top: 0.15rem; flex-shrink: 0"
+                      >do_not_disturb_on</span
+                    >
+                    <div class="solutions-list-item-text">
+                      <h4>Grayscale Mode</h4>
+                      <p>
+                        Strip the dopamine-inducing colors from your device to
+                        reduce its allure.
+                      </p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Action 02 -->
+        <section class="solutions-action">
+          <div class="container">
+            <div style="margin-bottom: 4rem">
+              <span
+                class="label-sm text-primary"
+                style="display: block; margin-bottom: 1rem"
+                >Action 02</span
+              >
+              <h2 class="headline-lg">The Digital Detox.</h2>
+            </div>
+            <div class="detox-grid">
+              <div class="detox-main-card">
+                <div>
+                  <span
+                    class="material-symbols-outlined text-primary"
+                    style="
+                      font-size: 2.5rem;
+                      margin-bottom: 1.5rem;
+                      display: block;
+                    "
+                    >bedtime</span
+                  >
+                  <h3 class="headline-md" style="margin-bottom: 1rem">
+                    No Screens After 9 PM
+                  </h3>
+                  <p
+                    class="text-on-surface-variant body-lg"
+                    style="max-width: 28rem"
+                  >
+                    Melatonin production is disrupted by blue light.
+                    Establishing a hard cutoff allows your brain to enter its
+                    natural repair state before sleep.
+                  </p>
+                </div>
+                <div style="margin-top: 2rem">
+                  <button class="btn btn-primary-sm">Set Reminder</button>
+                </div>
+              </div>
+              <div class="detox-side-card">
+                <span
+                  class="material-symbols-outlined text-primary"
+                  style="font-size: 3rem; margin-bottom: 1rem; display: block"
+                  >forest</span
+                >
+                <h3 class="headline-md" style="margin-bottom: 0.5rem">
+                  Analog Sundays
+                </h3>
+                <p
+                  style="
+                    font-size: 0.875rem;
+                    color: var(--color-on-surface-variant);
+                  "
+                >
+                  24 hours of zero digital interface. Reconnect with the
+                  physical world.
+                </p>
+              </div>
+              <div class="detox-wide-card">
+                <div class="detox-wide-card-icon">
+                  <span
+                    class="material-symbols-outlined text-primary"
+                    style="font-size: 1.875rem"
+                    >notifications_off</span
+                  >
+                </div>
+                <div style="flex: 1">
+                  <h4
+                    style="
+                      font-weight: 700;
+                      font-size: 1.125rem;
+                      margin-bottom: 0.375rem;
+                    "
+                  >
+                    Silent Environments
+                  </h4>
+                  <p
+                    style="
+                      font-size: 0.875rem;
+                      color: var(--color-on-surface-variant);
+                    "
+                  >
+                    Disable all non-human notifications to reclaim focus.
+                  </p>
+                </div>
+                <a
+                  class="label-sm text-primary-fixed-dim"
+                  style="
+                    cursor: pointer;
+                    text-decoration: underline;
+                    text-underline-offset: 3px;
+                  "
+                  >Explore Method</a
+                >
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Action 03 -->
+        <section class="habits-section">
+          <div class="container">
+            <div class="habits-grid">
+              <div>
+                <span
+                  class="label-sm text-primary"
+                  style="display: block; margin-bottom: 1rem"
+                  >Action 03</span
+                >
+                <h2 class="headline-lg" style="margin-bottom: 1.5rem">
+                  Productive Habits.
+                </h2>
+                <p
+                  class="text-on-surface-variant body-lg"
+                  style="margin-bottom: 2rem"
+                >
+                  Instead of removing, start replacing. Fill the void left by
+                  digital consumption with intentional, productive actions.
+                </p>
+                <div class="habits-quote">
+                  <p
+                    style="
+                      font-style: italic;
+                      color: var(--color-on-surface);
+                      font-size: 0.875rem;
+                      line-height: 1.6;
+                    "
+                  >
+                    "The ability to perform deep work is becoming increasingly
+                    rare at exactly the same time it is becoming increasingly
+                    valuable in our economy."
+                  </p>
+                </div>
+              </div>
+              <div class="habits-items">
+                <div class="habit-item">
+                  <div class="habit-num">01</div>
+                  <h4 style="font-weight: 700; margin-bottom: 0.5rem">
+                    Morning Pages
+                  </h4>
+                  <p
+                    style="
+                      font-size: 0.875rem;
+                      color: var(--color-on-surface-variant);
+                    "
+                  >
+                    Write three pages of longhand, stream-of-consciousness
+                    writing every morning before checking your phone.
+                  </p>
+                </div>
+                <div class="habit-item">
+                  <div class="habit-num">02</div>
+                  <h4 style="font-weight: 700; margin-bottom: 0.5rem">
+                    Single-Tasking
+                  </h4>
+                  <p
+                    style="
+                      font-size: 0.875rem;
+                      color: var(--color-on-surface-variant);
+                    "
+                  >
+                    Commit to one task for a minimum of 45 minutes. The myth of
+                    multitasking is the enemy of quality.
+                  </p>
+                </div>
+                <div class="habit-item">
+                  <div class="habit-num">03</div>
+                  <h4 style="font-weight: 700; margin-bottom: 0.5rem">
+                    Reading Rituals
+                  </h4>
+                  <p
+                    style="
+                      font-size: 0.875rem;
+                      color: var(--color-on-surface-variant);
+                    "
+                  >
+                    Replace the evening scroll with a physical book. Improve
+                    focus and prepare the mind for rest.
+                  </p>
+                </div>
+                <div class="habit-item">
+                  <div class="habit-num">04</div>
+                  <h4 style="font-weight: 700; margin-bottom: 0.5rem">
+                    Movement Intervals
+                  </h4>
+                  <p
+                    style="
+                      font-size: 0.875rem;
+                      color: var(--color-on-surface-variant);
+                    "
+                  >
+                    Integrate 10 minutes of physical activity for every 90
+                    minutes of seated work.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Final CTA -->
+        <section class="solutions-cta container">
+          <div class="solutions-cta-inner">
+            <div class="solutions-cta-glow"></div>
+            <div class="solutions-cta-content">
+              <span
+                class="material-symbols-outlined text-primary"
+                style="font-size: 3.75rem; display: block; margin-bottom: 2rem"
+                >self_improvement</span
+              >
+              <h2 class="headline-lg" style="margin-bottom: 1.5rem">
+                Ready to begin?
+              </h2>
+              <p
+                class="text-on-surface-variant"
+                style="
+                  max-width: 36rem;
+                  margin: 0 auto 2.5rem;
+                  line-height: 1.6;
+                "
+              >
+                Start your first detox session today. Small steps lead to
+                architectural shifts in consciousness.
+              </p>
+              <button class="btn btn-cta" onclick="navigate('quiz')">
+                Start Now
+              </button>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container footer-inner">
+          <span
+            class="footer-logo"
+            onclick="navigate('home')"
+            style="display: flex; align-items: center; gap: 0.6rem"
+            ><img
+              src="logo.png"
+              alt="Platomatic Logo"
+              style="
+                width: 2rem;
+                height: 2rem;
+                border-radius: 50%;
+                object-fit: cover;
+              "
+            />Platomatic</span
+          >
+          <span class="footer-copy"
+            >© 2024 Platomatic. All rights reserved.</span
+          >
+          <div class="footer-links">
+            <a class="footer-link">Privacy</a>
+            <a class="footer-link">Terms</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <!-- /page-solutions -->
+
+    <!-- =============================================
+       PAGE: CONNECT
+       ============================================= -->
+    <div id="page-connect" class="page">
+      <main>
+        <!-- Hero -->
+        <section class="connect-hero container">
+          <div class="connect-hero-grid">
+            <div>
+              <span
+                class="label-sm-wide text-primary"
+                style="display: block; margin-bottom: 1.5rem"
+                >Digital Presence</span
+              >
+              <h1 class="display-md text-on-surface">
+                Stay connected with the
+                <span class="text-primary">pulse</span> of Platomatic.
+              </h1>
+            </div>
+            <div style="padding-bottom: 0.5rem">
+              <p class="text-on-surface-variant body-lg">
+                Access our latest research, visual effects, and community
+                updates through our verified social channels.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Social Directory -->
+        <section class="container" style="margin-bottom: 6rem">
+          <div class="connect-directory">
+            <!-- Instagram -->
+            <div class="connect-card">
+              <div class="connect-card-inner">
+                <div class="connect-card-top">
+                  <div>
+                    <h2 class="headline-md" style="margin-bottom: 0.5rem">
+                      Instagram
+                    </h2>
+                    <p
+                      class="text-on-surface-variant"
+                      style="font-size: 0.875rem; max-width: 15rem"
+                    >
+                      Visual narratives and high-definition architectural
+                      effects.
+                    </p>
+                  </div>
+                  <span class="material-symbols-outlined connect-card-icon"
+                    >photo_camera</span
+                  >
+                </div>
+                <a
+                  class="connect-card-action"
+                  href="https://www.instagram.com/platomatic?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw=="
+                >
+                  Follow @platomatic
+                  <span class="material-symbols-outlined connect-card-arrow"
+                    >arrow_forward</span
+                  >
+                </a>
+              </div>
+            </div>
+            <!-- TikTok -->
+            <div class="connect-card">
+              <div class="connect-card-inner">
+                <div class="connect-card-top">
+                  <div>
+                    <h2 class="headline-md" style="margin-bottom: 0.5rem">
+                      TikTok
+                    </h2>
+                    <p
+                      class="text-on-surface-variant"
+                      style="font-size: 0.875rem; max-width: 15rem"
+                    >
+                      Short-form insights into digital perception and cognitive
+                      flow.
+                    </p>
+                  </div>
+                  <span class="material-symbols-outlined connect-card-icon"
+                    >play_circle</span
+                  >
+                </div>
+                <a
+                  class="connect-card-action"
+                  href="https://www.tiktok.com/@plataumatic?is_from_webapp=1&sender_device=pc"
+                >
+                  Watch Insights
+                  <span class="material-symbols-outlined connect-card-arrow"
+                    >arrow_forward</span
+                  >
+                </a>
+              </div>
+            </div>
+            <!-- Twitter / X -->
+            <div class="connect-card">
+              <div class="connect-card-inner">
+                <div class="connect-card-top">
+                  <div>
+                    <h2 class="headline-md" style="margin-bottom: 0.5rem">
+                      Facebook
+                    </h2>
+                    <p
+                      class="text-on-surface-variant"
+                      style="font-size: 0.875rem; max-width: 15rem"
+                    >
+                      Join our community and stay updated with latest posts.
+                    </p>
+                  </div>
+                  <span class="material-symbols-outlined connect-card-icon"
+                    >groups</span
+                  >
+                </div>
+                <a
+                  class="connect-card-action"
+                  href="https://www.facebook.com/share/1Hn3qsXMj2/"
+                >
+                  Join Page
+                  <span class="material-symbols-outlined connect-card-arrow"
+                    >arrow_forward</span
+                  >
+                </a>
+              </div>
+            </div>
+            <!-- Newsletter -->
+            <div class="connect-card">
+              <div class="connect-card-inner">
+                <div class="connect-card-top">
+                  <div>
+                    <h2 class="headline-md" style="margin-bottom: 0.5rem">
+                      Journal
+                    </h2>
+                    <p
+                      class="text-on-surface-variant"
+                      style="font-size: 0.875rem; max-width: 15rem"
+                    >
+                      Direct editorial content delivered to your digital
+                      doorstep.
+                    </p>
+                  </div>
+                  <span class="material-symbols-outlined connect-card-icon"
+                    >mail</span
+                  >
+                </div>
+                <div class="subscribe-row">
+                  <input
+                    id="email-input"
+                    class="subscribe-input"
+                    type="email"
+                    placeholder="Email"
+                  />
+                  <button class="subscribe-btn" onclick="subscribeEmail()">
+                    Subscribe
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container footer-inner">
+          <span
+            class="footer-logo"
+            onclick="navigate('home')"
+            style="display: flex; align-items: center; gap: 0.6rem"
+            ><img
+              src="logo.png"
+              alt="Platomatic Logo"
+              style="
+                width: 2rem;
+                height: 2rem;
+                border-radius: 50%;
+                object-fit: cover;
+              "
+            />Platomatic</span
+          >
+          <span class="footer-copy"
+            >© 2025 Platomatic. All rights reserved.</span
+          >
+          <div class="footer-links">
+            <a class="footer-link">Privacy</a>
+            <a class="footer-link">Terms</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+    <!-- /page-connect -->
+
+    <!-- =============================================
+       EXTERNAL JAVASCRIPT
+       ============================================= -->
+    <script src="js/main.js"></script>
+  </body>
+</html>
